@@ -1,0 +1,22 @@
+{%extends 'layout/base.html'%}
+{%block title%}Danh sách căn hộ{%endblock%}
+{%block content%}
+<h3>Danh sách căn hộ</h3>
+<form class="d-flex mb-3"><input name="q" class="form-control me-2" placeholder="Tìm mã căn"><button class="btn btn-primary">Tìm</button></form>
+<form onsubmit="save('/api/can-ho', 'post', this); return false" class="card card-body mb-3"><div class="row g-2">
+<div class="col-md"><input name="name" class="form-control" placeholder="Mã căn (A101)"></div>
+<div class="col-md"><input name="dien_tich" type="number" class="form-control" placeholder="Diện tích m²"></div>
+<div class="col-md"><select name="loai_phong" class="form-select">{%for l in ['Studio','1PN','2PN','3PN']%}<option>{{l}}</option>{%endfor%}</select></div>
+<div class="col-md"><input name="gia_thue" type="number" class="form-control" placeholder="Giá thuê (VND)"></div>
+<div class="col-md-auto"><button class="btn btn-success">Thêm căn</button></div></div></form>
+<table class="table table-hover"><tr><th>STT</th><th>Mã căn</th><th>Diện tích (m²)</th><th>Loại phòng</th><th>Giá thuê (VND)</th><th>Số người</th><th>Tình trạng</th><th></th></tr>
+{%for r in rooms%}{%set f = 'f' ~ r.id%}<tr><td>{{loop.index}}</td>
+<td><input form="{{f}}" name="name" value="{{r.name}}" class="form-control form-control-sm"></td>
+<td><input form="{{f}}" name="dien_tich" type="number" value="{{r.dien_tich|int}}" class="form-control form-control-sm"></td>
+<td><select form="{{f}}" name="loai_phong" class="form-select form-select-sm">{%for l in ['Studio','1PN','2PN','3PN']%}<option {{'selected' if r.loai_phong == l}}>{{l}}</option>{%endfor%}</select></td>
+<td><input form="{{f}}" name="gia_thue" type="number" value="{{r.gia_thue}}" class="form-control form-control-sm"></td>
+<td>{{r.so_nguoi}}/{{toi_da}} {%if r.so_nguoi >= toi_da%}<span class="badge bg-danger">Đã đủ</span>{%endif%}</td>
+<td><span class="badge {{'bg-success' if r.trang_thai.name == 'CON_TRONG' else 'bg-warning text-dark'}}">{{r.trang_thai|nhan}}</span></td>
+<td class="text-nowrap"><form id="{{f}}" onsubmit="save('/api/can-ho/{{r.id}}', 'put', this); return false"><button class="btn btn-warning btn-sm">Sửa</button>
+<button type="button" class="btn btn-danger btn-sm" onclick="if (confirm('Xóa căn hộ?')) save('/api/can-ho/{{r.id}}', 'delete')">Xóa</button></form></td></tr>{%endfor%}</table>
+{%endblock%}

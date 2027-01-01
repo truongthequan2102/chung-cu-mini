@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Sửa chữa, vệ sinh chung",
+    "so_tien": 1350000,
+    "ngay_chi": "2026-09-10"
+  },
+  {
+    "name": "Sửa chữa, vệ sinh chung",
+    "so_tien": 1400000,
+    "ngay_chi": "2026-10-10"
+  },
+  {
+    "name": "Sửa chữa, vệ sinh chung",
+    "so_tien": 1450000,
+    "ngay_chi": "2026-11-10"
+  },
+  {
+    "name": "Sửa chữa, vệ sinh chung",
+    "so_tien": 1500000,
+    "ngay_chi": "2026-12-10"
+  }
+]

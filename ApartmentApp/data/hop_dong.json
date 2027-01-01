@@ -1,0 +1,44 @@
+[
+  {
+    "can_ho_id": 1,
+    "khach_thue_id": 2,
+    "quan_ly_id": 1,
+    "ngay_bat_dau": "2026-01-15",
+    "ngay_ket_thuc": "2027-01-14",
+    "tien_coc": 3500000,
+    "gia_thue": 3500000,
+    "chi_so_dien_dau": 100,
+    "chi_so_nuoc_dau": 10,
+    "trang_thai": "CON_HIEU_LUC",
+    "id": 1,
+    "thoi_han": 12
+  },
+  {
+    "can_ho_id": 2,
+    "khach_thue_id": 3,
+    "quan_ly_id": 1,
+    "ngay_bat_dau": "2026-08-01",
+    "ngay_ket_thuc": "2027-07-31",
+    "tien_coc": 4000000,
+    "gia_thue": 4000000,
+    "chi_so_dien_dau": 100,
+    "chi_so_nuoc_dau": 10,
+    "trang_thai": "CON_HIEU_LUC",
+    "id": 2,
+    "thoi_han": 12
+  },
+  {
+    "can_ho_id": 3,
+    "khach_thue_id": 4,
+    "quan_ly_id": 1,
+    "ngay_bat_dau": "2026-08-01",
+    "ngay_ket_thuc": "2027-07-31",
+    "tien_coc": 3800000,
+    "gia_thue": 3800000,
+    "chi_so_dien_dau": 100,
+    "chi_so_nuoc_dau": 10,
+    "trang_thai": "CON_HIEU_LUC",
+    "id": 3,
+    "thoi_han": 12
+  }
+]

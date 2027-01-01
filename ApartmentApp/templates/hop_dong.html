@@ -1,0 +1,21 @@
+{%extends 'layout/base.html'%}
+{%block title%}Quản lý hợp đồng thuê{%endblock%}
+{%block content%}
+<h3>Quản lý hợp đồng thuê</h3>
+<form onsubmit="addHopDong(this); return false" class="card card-body mb-4"><h5>Lập hợp đồng</h5><div class="row g-2">
+<div class="col-md-6"><label class="form-label">Người thuê</label><select name="khach_thue_id" class="form-select">{%for k in tenants%}<option value="{{k.id}}">{{k.name}} - {{k.cccd}}</option>{%endfor%}</select></div>
+<div class="col-md-6"><label class="form-label">Căn hộ trống</label><select name="can_ho_id" class="form-select">{%for r in rooms%}<option value="{{r.id}}">{{r.name}} - {{r.loai_phong}} - {{r.gia_thue|tien}}</option>{%endfor%}</select></div>
+<div class="col-md-4"><label class="form-label">Ngày bắt đầu</label><input name="ngay_bat_dau" type="text" class="form-control" placeholder="dd/mm/yyyy"></div>
+<div class="col-md-4"><label class="form-label">Thời hạn (tháng)</label><input name="thoi_han" type="number" class="form-control"></div>
+<div class="col-md-4"><label class="form-label">Giá thuê (bỏ trống = giá căn)</label><input name="gia_thue" type="number" class="form-control"></div>
+<div class="col-md-4"><label class="form-label">Tiền cọc (VND)</label><input name="tien_coc" type="number" class="form-control"></div>
+<div class="col-md-4"><label class="form-label">Chỉ số điện đầu</label><input name="chi_so_dien_dau" type="number" class="form-control"></div>
+<div class="col-md-4"><label class="form-label">Chỉ số nước đầu</label><input name="chi_so_nuoc_dau" type="number" class="form-control"></div>
+<div class="col-12"><label class="form-label">Người ở cùng, mỗi dòng: Họ tên - CCCD (tổng tối đa {{gia.so_nguoi_toi_da if gia else 4}} người)</label><textarea name="nguoi_o_cung" class="form-control" rows="3" oninput="demNguoi(this)"></textarea><div id="dem" data-max="{{toi_da}}" class="form-text">Đang có 1/{{toi_da}} người (tính cả người thuê)</div></div>
+</div><p class="text-muted mt-2 mb-2">Ngày hết hạn được tính tự động</p><button class="btn btn-primary">Xác nhận</button></form>
+<table class="table table-hover"><tr><th>Căn</th><th>Người thuê</th><th>Số người</th><th>Bắt đầu</th><th>Thời hạn</th><th>Hết hạn</th><th>Giá thuê</th><th>Tiền cọc</th><th>Gia hạn</th></tr>
+{%for h in contracts%}<tr><td>{{h.can_ho.name}}</td><td>{{h.khach_thue.name}}</td><td style="min-width:230px"><b>{{h.can_ho.so_nguoi}}/{{toi_da}}</b>
+{%if h.can_ho.so_nguoi >= toi_da%}<span class="badge bg-danger">Đã đủ người</span>{%else%}
+<form onsubmit="save('/api/hop-dong/{{h.id}}/nguoi', 'post', this); return false" class="d-flex gap-1 mt-1"><input name="name" class="form-control form-control-sm" placeholder="Họ tên"><input name="cccd" class="form-control form-control-sm" placeholder="CCCD"><button class="btn btn-outline-primary btn-sm">Thêm</button></form>{%endif%}</td><td>{{h.ngay_bat_dau|ngay}}</td><td>{{h.thoi_han}} tháng</td><td>{{h.ngay_ket_thuc|ngay}}</td><td>{{h.gia_thue|tien}}</td><td>{{h.tien_coc|tien}}</td>
+<td><form onsubmit="giaHan({{h.id}}, this); return false" class="d-flex gap-1"><input name="so_thang" type="number" class="form-control form-control-sm" placeholder="Tháng" style="width:80px"><button class="btn btn-warning btn-sm">Gia hạn</button></form></td></tr>{%endfor%}</table>
+{%endblock%}

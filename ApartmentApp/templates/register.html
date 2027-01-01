@@ -1,0 +1,32 @@
+{%extends 'layout/base.html'%}
+{# Giao diện: đăng ký #}
+{%block title%}Đăng ký{%endblock%}
+{%block content%}
+<div class="card card-body mx-auto" style="max-width:460px">
+<h3 class="text-info text-center">ĐĂNG KÝ</h3>
+<form method="post" enctype="multipart/form-data">
+<label class="form-label mt-2">Họ tên</label>
+<input type="text" name="name" class="form-control" value="{{request.form.name}}">
+<div class="text-danger">{{errors.name}}</div>
+<label class="form-label mt-2">CCCD</label>
+<input type="text" name="cccd" class="form-control" value="{{request.form.cccd}}">
+<div class="text-danger">{{errors.cccd}}</div>
+<label class="form-label mt-2">Số điện thoại</label>
+<input type="text" name="phone" class="form-control" value="{{request.form.phone}}">
+<div class="text-danger">{{errors.phone}}</div>
+<label class="form-label mt-2">Tên đăng nhập</label>
+<input type="text" name="username" class="form-control" value="{{request.form.username}}">
+<div class="text-danger">{{errors.username}}</div>
+<label class="form-label mt-2">Mật khẩu</label>
+<input type="password" name="password" class="form-control" >
+<div class="text-danger">{{errors.password}}</div>
+<label class="form-label mt-2">Nhập lại mật khẩu</label>
+<input type="password" name="confirm" class="form-control" >
+<div class="text-danger">{{errors.confirm}}</div>
+<label class="form-label mt-2">Ảnh đại diện</label>
+<input type="file" name="avatar" class="form-control" >
+<div class="text-danger">{{errors.avatar}}</div>
+<button class="btn btn-primary mt-3">Xác nhận đăng ký</button>
+</form>
+</div>
+{%endblock%}

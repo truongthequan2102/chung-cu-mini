@@ -1,0 +1,14 @@
+{%extends 'layout/base.html'%}
+{# Giao diện: danh sách thanh lý #}
+{%block title%}Thanh lý hợp đồng{%endblock%}
+{%block content%}
+<h3 class="text-info text-center">THANH LÝ HỢP ĐỒNG</h3>
+<h5>Hợp đồng còn hiệu lực</h5>
+<table class="table"><tr><th>Căn hộ</th><th>Khách</th><th>Hết hạn</th><th>Còn nợ</th><th></th></tr>
+{%for h in contracts%}<tr><td>{{h.can_ho.name}}</td><td>{{h.khach_thue.name}}</td><td>{{h.ngay_ket_thuc|ngay}}</td>
+<td>{{h.hoa_dons|sum(attribute='con_no')|tien}}</td>
+<td><a class="btn btn-danger btn-sm" href="/hop-dong/{{h.id}}/thanh-ly">Thanh lý</a></td></tr>{%endfor%}</table>
+<h5>Đã thanh lý</h5>
+<table class="table"><tr><th>Căn hộ</th><th>Khách</th><th>Ngày bàn giao</th><th>Tình trạng</th><th>Hoàn cọc</th></tr>
+{%for h in history%}<tr><td>{{h.can_ho.name}}</td><td>{{h.khach_thue.name}}</td><td>{{h.ngay_ban_giao|ngay}}</td><td>{{h.tinh_trang_ban_giao}}</td><td>{{'Có' if h.hoan_coc else 'Không'}}</td></tr>{%endfor%}</table>
+{%endblock%}

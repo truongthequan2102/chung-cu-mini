@@ -1,0 +1,19 @@
+{%extends 'layout/base.html'%}
+{%block title%}Thống kê - báo cáo{%endblock%}
+{%block content%}
+<h3>Thống kê - báo cáo</h3>
+<form class="d-flex mb-3"><input type="number" name="nam" class="form-control me-2" placeholder="Năm"><button class="btn btn-primary">Xem</button></form>
+<div class="row g-3 mb-3">{%for t, v, m in [('Doanh thu trong năm', thu|sum|tien, 'primary'), ('Căn đang thuê', rooms.get('DANG_CHO_THUE', 0), 'success'), ('Hợp đồng sắp hết hạn', sap_het_han|length, 'danger')]%}
+<div class="col-md-4"><div class="card card-body stat"><div>{{t}}</div><h3 class="m-0">{{v}}</h3></div></div>{%endfor%}</div>
+<div class="row g-3"><div class="col-md-8"><div class="card card-body"><h5>Doanh thu và khoản chi theo tháng (VND)</h5><canvas id="thuChi"></canvas></div></div>
+<div class="col-md-4"><div class="card card-body"><h5>Tình trạng thuê phòng</h5><canvas id="canHo"></canvas></div></div></div>
+<h5 class="mt-4">Hợp đồng sắp hết hạn (30 ngày)</h5><table class="table"><tr><th>Căn</th><th>Người thuê</th><th>Ngày hết hạn</th></tr>
+{%for h in sap_het_han%}<tr><td>{{h.can_ho.name}}</td><td>{{h.khach_thue.name}}</td><td>{{h.ngay_ket_thuc|ngay}}</td></tr>{%else%}<tr><td colspan="3">Không có</td></tr>{%endfor%}</table>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById("thuChi"), {type: "bar", data: {labels: ["T1","T2","T3","T4","T5","T6","T7","T8","T9","T10","T11","T12"],
+    datasets: [{label: "Doanh thu", data: {{thu|tojson}}, backgroundColor: "#2563eb"}, {label: "Khoản chi", data: {{chi|tojson}}, backgroundColor: "#f97316"}]}});
+new Chart(document.getElementById("canHo"), {type: "pie", data: {labels: ["Đang trống", "Đang thuê"],
+    datasets: [{data: [{{rooms.get('CON_TRONG', 0)}}, {{rooms.get('DANG_CHO_THUE', 0)}}], backgroundColor: ["#94a3b8", "#2563eb"]}]}});
+</script>
+{%endblock%}

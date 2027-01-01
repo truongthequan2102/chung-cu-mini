@@ -1,0 +1,14 @@
+{%extends 'layout/base.html'%}
+{# Giao diện: đổi mật khẩu #}
+{%block title%}Tài khoản{%endblock%}
+{%block content%}
+<div class="card card-body mx-auto" style="max-width:460px">
+<h3 class="text-info text-center">TÀI KHOẢN</h3>
+<p>Họ tên: {{current_user.name}} - Tên đăng nhập: {{current_user.username}}</p>
+<form method="post">
+<input type="password" name="old" class="form-control mb-2" placeholder="Mật khẩu cũ">
+<input type="password" name="new" class="form-control mb-2" placeholder="Mật khẩu mới">
+<input type="password" name="confirm" class="form-control mb-2" placeholder="Nhập lại mật khẩu mới">
+<button class="btn btn-primary">Đổi mật khẩu</button></form>
+</div>
+{%endblock%}

@@ -1,0 +1,11 @@
+{%extends 'layout/base.html'%}
+{%block title%}Thay đổi quy định{%endblock%}
+{%block content%}
+<h3>Thay đổi quy định</h3>
+<form onsubmit="save('/api/don-gia', 'post', this); return false" class="card card-body mb-3"><div class="row g-2">
+{%for n, l in [('don_gia_dien','Giá điện / kWh'), ('don_gia_nuoc','Giá nước / m³'), ('phi_dich_vu','Phí dịch vụ'), ('so_nguoi_toi_da','Số người tối đa / phòng')]%}
+<div class="col-md"><label class="form-label">{{l}}</label><input name="{{n}}" type="number" class="form-control" value="{{prices[0][n] if prices else ''}}"></div>{%endfor%}
+</div><button class="btn btn-success mt-3">Áp dụng quy định mới</button></form>
+<table class="table"><tr><th>Ngày áp dụng</th><th>Điện</th><th>Nước</th><th>Dịch vụ</th><th>Người tối đa</th><th></th></tr>
+{%for p in prices%}<tr><td>{{p.created_date|ngay}}</td><td>{{p.don_gia_dien|tien}}</td><td>{{p.don_gia_nuoc|tien}}</td><td>{{p.phi_dich_vu|tien}}</td><td>{{p.so_nguoi_toi_da}}</td><td>{%if loop.first%}<span class="badge bg-success">Đang áp dụng</span>{%endif%}</td></tr>{%endfor%}</table>
+{%endblock%}

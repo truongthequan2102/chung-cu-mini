@@ -1,0 +1,12 @@
+{%extends 'layout/base.html'%}
+{%block title%}Khoản chi{%endblock%}
+{%block content%}
+<h3>Khoản chi</h3>
+<form onsubmit="save('/api/khoan-chi', 'post', this); return false" class="card card-body mb-3"><div class="row g-2">
+<div class="col-md-5"><input name="name" class="form-control" placeholder="Nội dung chi"></div>
+<div class="col-md-3"><input name="so_tien" type="number" class="form-control" placeholder="Số tiền (VND)"></div>
+<div class="col-md-2"><input name="ngay_chi" class="form-control" placeholder="dd/mm/yyyy"></div>
+<div class="col-md-2"><button class="btn btn-primary w-100">Thêm</button></div></div></form>
+<table class="table"><tr><th>Ngày</th><th>Nội dung</th><th>Số tiền</th></tr>
+{%for i in items%}<tr><td>{{i.ngay_chi|ngay}}</td><td>{{i.name}}</td><td>{{i.so_tien|tien}}</td></tr>{%endfor%}</table>
+{%endblock%}

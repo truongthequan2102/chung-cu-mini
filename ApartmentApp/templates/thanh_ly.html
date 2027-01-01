@@ -1,0 +1,19 @@
+{%extends 'layout/base.html'%}
+{# Giao diện: biên bản thanh lý #}
+{%block title%}Thanh lý hợp đồng{%endblock%}
+{%block content%}
+<h3 class="text-info text-center">THANH LÝ HỢP ĐỒNG</h3>
+<p>Căn hộ <b>{{hd.can_ho.name}}</b> - Khách <b>{{hd.khach_thue.name}}</b> - Cọc {{hd.tien_coc|tien}}</p>
+<ul>{%for h in hd.hoa_dons%}<li>Kỳ {{h.thang}}/{{h.nam}}: {{h.trang_thai|nhan}}, còn nợ {{h.con_no|tien}}</li>{%endfor%}</ul>
+<form onsubmit="thanhLy({{hd.id}}, this); return false">
+<label class="form-label mt-2">Ngày bàn giao</label>
+<input type="text" name="ngay_ban_giao" placeholder="dd/mm/yyyy" class="form-control" >
+<label class="form-label mt-2">Tình trạng phòng</label>
+<input type="text" name="tinh_trang_ban_giao" class="form-control" >
+<label class="form-label mt-2">Nội thất hư hỏng</label>
+<input type="text" name="noi_that_hu_hong" class="form-control" >
+<div class="form-check mt-2"><input type="checkbox" name="hoan_coc" class="form-check-input"><label class="form-check-label">Hoàn tiền cọc</label></div>
+<button class="btn btn-danger mt-3">Xác nhận thanh lý</button>
+<a class="btn btn-secondary mt-3" href="/thanh-ly">Quay lại</a>
+</form>
+{%endblock%}

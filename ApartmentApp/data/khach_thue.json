@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Nguyễn Văn An",
+    "username": "an",
+    "password": "123",
+    "phone": "0901000001",
+    "id": 2,
+    "cccd": "079200000001",
+    "quan_ly_id": 1
+  },
+  {
+    "name": "Trần Thị Bình",
+    "username": "binh",
+    "password": "123",
+    "phone": "0901000002",
+    "id": 3,
+    "cccd": "079200000002",
+    "quan_ly_id": 1
+  },
+  {
+    "name": "Lê Minh Châu",
+    "username": "chau",
+    "password": "123",
+    "phone": "0901000003",
+    "id": 4,
+    "cccd": "079200000003",
+    "quan_ly_id": 1
+  },
+  {
+    "name": "Phạm Gia Huy",
+    "username": "huy",
+    "password": "123",
+    "phone": "0901000004",
+    "id": 5,
+    "cccd": "079200000004",
+    "quan_ly_id": 1
+  }
+]

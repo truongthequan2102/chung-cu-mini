@@ -1,0 +1,56 @@
+[
+  {
+    "name": "A101",
+    "dien_tich": 25.0,
+    "gia_thue": 3500000,
+    "trang_thai": "DANG_CHO_THUE",
+    "quan_ly_id": 1,
+    "id": 1,
+    "loai_phong": "1PN"
+  },
+  {
+    "name": "A102",
+    "dien_tich": 30.0,
+    "gia_thue": 4000000,
+    "trang_thai": "DANG_CHO_THUE",
+    "quan_ly_id": 1,
+    "id": 2,
+    "loai_phong": "1PN"
+  },
+  {
+    "name": "A201",
+    "dien_tich": 28.0,
+    "gia_thue": 3800000,
+    "trang_thai": "DANG_CHO_THUE",
+    "quan_ly_id": 1,
+    "id": 3,
+    "loai_phong": "2PN"
+  },
+  {
+    "name": "A202",
+    "dien_tich": 35.0,
+    "gia_thue": 4500000,
+    "trang_thai": "CON_TRONG",
+    "quan_ly_id": 1,
+    "id": 4,
+    "loai_phong": "2PN"
+  },
+  {
+    "name": "A301",
+    "dien_tich": 22.0,
+    "gia_thue": 3000000,
+    "trang_thai": "CON_TRONG",
+    "quan_ly_id": 1,
+    "id": 5,
+    "loai_phong": "Studio"
+  },
+  {
+    "name": "A302",
+    "dien_tich": 40.0,
+    "gia_thue": 5000000,
+    "trang_thai": "CON_TRONG",
+    "quan_ly_id": 1,
+    "id": 6,
+    "loai_phong": "3PN"
+  }
+]

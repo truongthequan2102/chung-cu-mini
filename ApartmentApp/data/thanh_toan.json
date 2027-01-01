@@ -1,0 +1,79 @@
+[
+  {
+    "hoa_don_id": 1,
+    "so_tien": 4005000,
+    "phuong_thuc": "CHUYEN_KHOAN",
+    "created_date": "2026-09-05",
+    "id": 1
+  },
+  {
+    "hoa_don_id": 2,
+    "so_tien": 4005000,
+    "phuong_thuc": "CHUYEN_KHOAN",
+    "created_date": "2026-10-05",
+    "id": 2
+  },
+  {
+    "hoa_don_id": 3,
+    "so_tien": 4005000,
+    "phuong_thuc": "CHUYEN_KHOAN",
+    "created_date": "2026-11-05",
+    "id": 3
+  },
+  {
+    "hoa_don_id": 4,
+    "so_tien": 4005000,
+    "phuong_thuc": "CHUYEN_KHOAN",
+    "created_date": "2026-12-05",
+    "id": 4
+  },
+  {
+    "hoa_don_id": 5,
+    "so_tien": 4505000,
+    "phuong_thuc": "CHUYEN_KHOAN",
+    "created_date": "2026-09-05",
+    "id": 5
+  },
+  {
+    "hoa_don_id": 6,
+    "so_tien": 4505000,
+    "phuong_thuc": "CHUYEN_KHOAN",
+    "created_date": "2026-10-05",
+    "id": 6
+  },
+  {
+    "hoa_don_id": 7,
+    "so_tien": 4505000,
+    "phuong_thuc": "CHUYEN_KHOAN",
+    "created_date": "2026-11-05",
+    "id": 7
+  },
+  {
+    "hoa_don_id": 9,
+    "so_tien": 4305000,
+    "phuong_thuc": "CHUYEN_KHOAN",
+    "created_date": "2026-09-05",
+    "id": 8
+  },
+  {
+    "hoa_don_id": 10,
+    "so_tien": 4305000,
+    "phuong_thuc": "CHUYEN_KHOAN",
+    "created_date": "2026-10-05",
+    "id": 9
+  },
+  {
+    "hoa_don_id": 11,
+    "so_tien": 4305000,
+    "phuong_thuc": "CHUYEN_KHOAN",
+    "created_date": "2026-11-05",
+    "id": 10
+  },
+  {
+    "hoa_don_id": 12,
+    "so_tien": 2000000,
+    "phuong_thuc": "CHUYEN_KHOAN",
+    "created_date": "2026-12-05",
+    "id": 11
+  }
+]

@@ -1,0 +1,27 @@
+{%extends 'layout/base.html'%}
+{# Giao diện: danh sách căn hộ #}
+{%block title%}Danh sách căn hộ{%endblock%}
+{%block content%}
+<div class="hero mb-4"><h1 class="fw-bold">Quản lý chung cư mini</h1>
+<p class="mb-0">Theo dõi phòng, khách thuê, hợp đồng và hóa đơn tại một nơi</p></div>
+<h3>Danh sách căn hộ</h3>
+<form class="d-flex mb-3"><input name="q" class="form-control me-2" placeholder="Tìm theo tên căn hộ"><button class="btn btn-primary">Tìm</button></form>
+<div class="row">
+{%for r in rooms%}<div class="col-md-4 mb-3"><div class="card card-body">
+<h5 class="fw-bold">Căn {{r.name}}</h5><div class="text-muted">{{r.dien_tich|int}} m² · {{r.loai_phong}}</div>
+<div class="text-primary fw-bold mb-2">{{r.gia_thue|tien}} / tháng</div>
+<span class="badge {{'bg-success' if r.trang_thai.name == 'CON_TRONG' else 'bg-secondary'}}">{{r.trang_thai|nhan}}</span>
+</div></div>{%else%}<p>Chưa có căn hộ</p>{%endfor%}
+</div>
+<h3 class="mt-4">Giới thiệu loại phòng</h3>
+<div class="row">
+{%for ten, mo_ta, tien_nghi in [
+  ('Studio', 'Phòng gọn cho 1 đến 2 người', ['Máy lạnh', 'Giường, tủ quần áo', 'Kệ bếp', 'WC riêng']),
+  ('1PN', '1 phòng ngủ riêng', ['Máy lạnh', 'Máy giặt', 'Tủ lạnh', 'Bếp riêng']),
+  ('2PN', '2 phòng ngủ, hợp ở ghép', ['2 máy lạnh', 'Máy giặt', 'Tủ lạnh', 'Sofa, ban công']),
+  ('3PN', '3 phòng ngủ cho gia đình', ['3 máy lạnh', 'Máy giặt', 'Máy nước nóng', '2 WC, ban công'])]%}
+<div class="col-md-3 mb-3"><div class="card card-body h-100"><h5 class="fw-bold text-primary">{{ten}}</h5>
+<p class="text-muted">{{mo_ta}}</p><ul class="mb-0">{%for t in tien_nghi%}<li>{{t}}</li>{%endfor%}</ul></div></div>
+{%endfor%}
+</div>
+{%endblock%}

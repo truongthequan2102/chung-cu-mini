@@ -1,0 +1,16 @@
+{%extends 'layout/base.html'%}
+{# Giao diện: đăng nhập #}
+{%block title%}Đăng nhập{%endblock%}
+{%block content%}
+<div class="card card-body mx-auto" style="max-width:460px">
+<h3 class="text-info text-center">ĐĂNG NHẬP</h3>
+{%if err_msg%}<div class="alert alert-danger">{{err_msg}}</div>{%endif%}
+<form method="post">
+<label class="form-label mt-2">Tài khoản</label>
+<input type="text" name="username" class="form-control" >
+<label class="form-label mt-2">Mật khẩu</label>
+<input type="password" name="password" class="form-control" >
+<button class="btn btn-primary mt-3">Đăng nhập</button>
+</form>
+</div>
+{%endblock%}

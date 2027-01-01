@@ -1,0 +1,19 @@
+{%extends 'layout/base.html'%}
+{# Giao diện: Quản lý khách thuê #}
+{%block title%}Quản lý khách thuê{%endblock%}
+{%block content%}
+<h3 class="text-info text-center">QUẢN LÝ KHÁCH THUÊ</h3>
+<form class="d-flex mb-3"><input name="q" class="form-control me-2" placeholder="Tên, CCCD hoặc số điện thoại"><button class="btn btn-primary">Tìm</button></form>
+<form onsubmit="save('/api/khach-thue', 'post', this); return false" class="row g-2 mb-3">
+<div class="col"><input name="name" type="text" class="form-control" placeholder="Họ tên"></div>
+<div class="col"><input name="cccd" type="text" class="form-control" placeholder="CCCD"></div>
+<div class="col"><input name="phone" type="text" class="form-control" placeholder="Điện thoại"></div>
+<div class="col"><input name="username" type="text" class="form-control" placeholder="Tên đăng nhập"></div>
+<div class="col"><input name="password" type="password" class="form-control" placeholder="Mật khẩu"></div>
+<div class="col"><button class="btn btn-success">Thêm khách</button></div></form>
+<table class="table"><tr><th>Họ tên</th><th>CCCD</th><th>Điện thoại</th><th>Tài khoản</th><th></th></tr>
+{%for k in tenants%}<tr><td><input form="f{{k.id}}" name="name" type="text" value="{{k.name}}" class="form-control form-control-sm"></td><td><input form="f{{k.id}}" name="cccd" type="text" value="{{k.cccd}}" class="form-control form-control-sm"></td><td><input form="f{{k.id}}" name="phone" type="text" value="{{k.phone or ''}}" class="form-control form-control-sm"></td><td>{{k.username}} {%if not k.active%}<span class="badge bg-danger">Đã khóa</span>{%endif%}</td>
+<td><form id="f{{k.id}}" onsubmit="save('/api/khach-thue/{{k.id}}', 'put', this); return false">
+<button class="btn btn-warning btn-sm">Sửa</button>
+<button type="button" class="btn btn-secondary btn-sm" onclick="save('/api/khach-thue/{{k.id}}/khoa', 'put')">{{'Khóa' if k.active else 'Mở khóa'}}</button></form></td></tr>{%endfor%}</table>
+{%endblock%}
